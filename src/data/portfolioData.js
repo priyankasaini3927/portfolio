@@ -1,0 +1,332 @@
+// Centralized data and configuration for Priyanka's AI/ML + Automation Engineer Portfolio
+
+export const PERSONAL_INFO = {
+  name: "Priyanka",
+  primaryRole: "AI/ML Engineer",
+  secondaryRole: "Automation Engineer",
+  education: "B.Tech in AI & Data Science",
+  tagline: "Currently building with AI + Automation",
+  heroHeading: "Hi, I'm",
+  heroName: "Priyanka",
+  heroSubtitle: "AI/ML Engineer",
+  heroSecondaryBadge: "Automation & Software",
+  heroDescription: "Building intelligent systems, AI-powered applications & automated workflows.",
+  aboutParagraph: "I'm an AI & Data Science engineering student focused on building intelligent applications, learning machine learning through real projects, and turning ideas into useful software and automation.",
+
+  // Placeholders that can easily be updated in one place:
+  email: "sainipriyanka3927@gmail.com", // EMAIL_PLACEHOLDER
+  githubUrl: "https://github.com/priyankasaini3927", // GITHUB_URL_PLACEHOLDER
+  linkedinUrl: "https://www.linkedin.com/in/priyanka-saini-460511261", // LINKEDIN_URL_PLACEHOLDER
+  resumeUrl: "#", // RESUME_URL_PLACEHOLDER
+};
+
+export const NAV_LINKS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "journey", label: "Journey" },
+  { id: "achievements", label: "Achievements" },
+  { id: "terminal", label: "Terminal" },
+  { id: "contact", label: "Contact" },
+];
+
+export const FLOATING_TAGS = [
+  { text: "AI", x: "8%", y: "16%", delay: 0.1 },
+  { text: "ML", x: "80%", y: "18%", delay: 0.2 },
+  { text: "Automation", x: "84%", y: "65%", delay: 0.3 },
+  { text: "Build", x: "6%", y: "78%", delay: 0.4 },
+  { text: "Train", x: "12%", y: "48%", delay: 0.5 },
+  { text: "Deploy", x: "80%", y: "44%", delay: 0.6 },
+];
+
+export const ABOUT_CARDS = [
+  {
+    id: "aiml",
+    title: "AI / ML",
+    subtitle: "Model Integration & Applied Intelligence",
+    description: "Building and integrating ML-powered solutions to solve structured problems, experiment with algorithms, and learn from data.",
+    iconName: "BrainCircuit",
+    tags: ["Scikit-learn", "Classification", "Data Modeling"]
+  },
+  {
+    id: "engineering",
+    title: "Engineering",
+    subtitle: "Full-Stack Software Applications",
+    description: "Turning ideas into usable software applications with clean interfaces, modular architectures, and structured API endpoints.",
+    iconName: "Code2",
+    tags: ["React", "FastAPI", "Flask", "Python"]
+  },
+  {
+    id: "automation",
+    title: "Automation",
+    subtitle: "Connected Workflows & Pipelines",
+    description: "Connecting AI, APIs, and workflows to automate repetitive tasks and streamline software deployments and integrations.",
+    iconName: "Workflow",
+    tags: ["n8n", "REST APIs", "Docker", "DevOps"]
+  }
+];
+
+export const TECH_STACK = [
+  {
+    category: "Programming",
+    iconName: "Code2",
+    description: "Core languages used for algorithms, software development, and scripting.",
+    skills: [
+      { name: "Python", highlight: "Primary" },
+      { name: "JavaScript", highlight: "Web" },
+      { name: "C", highlight: "Foundations" },
+      { name: "Java", highlight: "OOP" },
+    ]
+  },
+  {
+    category: "AI / ML",
+    iconName: "BrainCircuit",
+    description: "Libraries and tools for data handling, feature engineering, and model training.",
+    skills: [
+      { name: "NumPy", highlight: "Math" },
+      { name: "Pandas", highlight: "Data" },
+      { name: "Scikit-learn", highlight: "ML Models" },
+      { name: "Machine Learning", highlight: "Algorithms" },
+    ]
+  },
+  {
+    category: "Web Development",
+    iconName: "Layers3",
+    description: "Modern frontend frameworks and backend web service tools.",
+    skills: [
+      { name: "React", highlight: "UI" },
+      { name: "FastAPI", highlight: "APIs" },
+      { name: "Flask", highlight: "Backend" },
+      { name: "HTML", highlight: "Structure" },
+      { name: "CSS", highlight: "Styling" },
+    ]
+  },
+  {
+    category: "Database",
+    iconName: "Database",
+    description: "Data persistence systems for structured records and document storage.",
+    skills: [
+      { name: "MySQL", highlight: "Relational" },
+      { name: "MongoDB", highlight: "NoSQL" },
+    ]
+  },
+  {
+    category: "Cloud / DevOps",
+    iconName: "Cloud",
+    description: "Infrastructure, source control, and containerization tooling.",
+    skills: [
+      { name: "AWS", highlight: "Cloud" },
+      { name: "Git", highlight: "VCS" },
+      { name: "GitHub", highlight: "Code" },
+      { name: "Docker", highlight: "Containers" },
+      { name: "Jenkins", highlight: "CI/CD" },
+    ]
+  },
+  {
+    category: "Automation",
+    iconName: "Workflow",
+    description: "Workflow orchestration platforms and web API integration protocols.",
+    skills: [
+      { name: "n8n", highlight: "Workflows" },
+      { name: "APIs", highlight: "REST/Webhooks" },
+    ]
+  }
+];
+
+export const PROJECTS = [
+  {
+    id: "smart-complaint-analyzer",
+    number: "01",
+    featured: true,
+    title: "Smart Complaint Analyzer",
+    badge: "Primary Featured Project",
+    tagline: "AI-powered complaint classification and management system.",
+    description: "An AI-assisted complaint classification and triage system built to parse incoming issue text, predict appropriate categories, and route tickets systematically to streamline issue tracking and operational triage.",
+    technologies: ["Python", "Scikit-learn", "FastAPI", "MongoDB", "Streamlit"],
+    highlights: [
+      "Natural language preprocessing and feature extraction pipeline",
+      "Multi-category issue classification using Scikit-learn models",
+      "FastAPI backend microservice integrated with MongoDB persistence",
+      "Interactive Streamlit dashboard interface for real-time ticket triage"
+    ],
+    previewArchitecture: [
+      { label: "Input Text", detail: "Customer issue / complaint string" },
+      { label: "Classifier", detail: "Scikit-learn ML Text Model" },
+      { label: "API Gateway", detail: "FastAPI Async Endpoints" },
+      { label: "Database", detail: "MongoDB Issue Collections" },
+      { label: "Dashboard", detail: "Streamlit Operations UI" },
+    ],
+    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
+    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
+    image: "/projects/complaint-analyzer.png",
+  },
+  {
+    id: "deployhub",
+    number: "02",
+    featured: false,
+    title: "DeployHub",
+    badge: "Cloud & DevOps",
+    tagline: "A platform for streamlined application deployment and management.",
+    description: "A centralized platform concept designed for managing deployment lifecycles, integrating application source code with containerized environments, CI/CD pipelines, and cloud hosting.",
+    technologies: ["React", "Flask", "Docker", "Jenkins", "AWS"],
+    highlights: [
+      "React dashboard interface for deployment triggers and status logs",
+      "Flask backend service coordinating build and deployment steps",
+      "Containerized deployment configuration using Docker",
+      "Automated build workflow setup with Jenkins on AWS"
+    ],
+    previewArchitecture: [
+      { label: "Frontend", detail: "React Control Panel" },
+      { label: "Server", detail: "Flask Dispatcher" },
+      { label: "Containers", detail: "Dockerized Images" },
+      { label: "Pipeline", detail: "Jenkins on AWS" }
+    ],
+    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
+    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
+    image: "/projects/deployhub.png",
+  },
+  {
+    id: "qr-code-generator",
+    number: "03",
+    featured: false,
+    title: "QR Code Generator",
+    badge: "Web & Database Integration",
+    tagline: "QR code generation and management application with database integration.",
+    description: "A web utility application for generating customized QR codes with flexible payload configurations, coupled with relational database logging to track generation history.",
+    technologies: ["Python", "MySQL", "Flask", "AWS"],
+    highlights: [
+      "Dynamic QR code synthesis engine with custom payload parameters",
+      "Relational record logging and metadata tracking with MySQL",
+      "Flask application server providing RESTful endpoints",
+      "Hosted and served using AWS cloud infrastructure"
+    ],
+    previewArchitecture: [
+      { label: "Synthesis", detail: "Python QR Engine" },
+      { label: "Web Server", detail: "Flask REST API" },
+      { label: "Storage", detail: "MySQL Relational DB" },
+      { label: "Hosting", detail: "AWS Cloud" }
+    ],
+    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
+    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
+    image: "/projects/qr-generator.png",
+  }
+];
+
+export const JOURNEY_TIMELINE = [
+  {
+    year: "2025",
+    title: "Started Building & AI/ML Exploration",
+    subtitle: "Foundations & Core Engineering",
+    description: "Started building programming projects and exploring the fundamentals of Artificial Intelligence and Machine Learning through hands-on practice."
+  },
+  {
+    year: "2026",
+    title: "AI & Data Science | E-Cell Technical Coordinator",
+    subtitle: "Leadership, Web Development & AI Projects",
+    description: "Serving as Technical Coordinator at E-Cell while building full-stack web applications, integrating machine learning models, and exploring cloud and DevOps."
+  },
+  {
+    year: "2026",
+    title: "AWS, DevOps & Automation",
+    subtitle: "Docker, Jenkins & Workflow Automation",
+    description: "Expanding technical breadth with containerization (Docker), continuous integration (Jenkins), cloud hosting (AWS), and workflow automation (n8n)."
+  },
+  {
+    year: "NOW / FUTURE",
+    title: "AI/ML + Automation Engineering",
+    subtitle: "Connecting Intelligence with Software",
+    description: "Dedicated to growing as an AI/ML and Automation Engineer who connects AI models with reliable software and automation to build useful products."
+  }
+];
+
+export const ACHIEVEMENTS = [
+  {
+    id: "ecell",
+    title: "Technical Coordinator",
+    organization: "E-Cell",
+    category: "Leadership & Technical Coordination",
+    description: "Serving as Technical Coordinator at E-Cell, coordinating tech requirements, web workflows, and supporting technical execution for events.",
+    badge: "Active Leadership Role",
+    iconName: "Award"
+  },
+  {
+    id: "hackerrank-sql",
+    title: "SQL Basic Certificate",
+    organization: "HackerRank",
+    category: "Database & Querying Skill",
+    description: "Completed the SQL Basic certification on HackerRank, validating proficiency in relational queries, joins, aggregations, and data retrieval.",
+    badge: "Verified Certificate",
+    iconName: "Award"
+  }
+];
+
+export const TERMINAL_COMMANDS = {
+  whoami: {
+    command: "whoami",
+    output: [
+      "Priyanka",
+      "Role: AI/ML Engineer (Primary) • Automation Engineer (Secondary)",
+      "Background: B.Tech in AI & Data Science",
+      "Mission: Building intelligent applications and automated workflows."
+    ],
+    actionTarget: "about"
+  },
+  skills: {
+    command: "skills",
+    output: [
+      "Programming: Python, JavaScript, C, Java",
+      "AI / ML: NumPy, Pandas, Scikit-learn, Machine Learning",
+      "Web Dev: React, FastAPI, Flask, HTML, CSS",
+      "Database: MySQL, MongoDB",
+      "Cloud & DevOps: AWS, Git, GitHub, Docker, Jenkins",
+      "Automation: n8n, APIs"
+    ],
+    actionTarget: "skills"
+  },
+  projects: {
+    command: "projects",
+    output: [
+      "1. [Featured] Smart Complaint Analyzer (Python, Scikit-learn, FastAPI, MongoDB, Streamlit)",
+      "2. DeployHub (React, Flask, Docker, Jenkins, AWS)",
+      "3. QR Code Generator (Python, MySQL, Flask, AWS)"
+    ],
+    actionTarget: "projects"
+  },
+  journey: {
+    command: "journey",
+    output: [
+      "2025: Started building projects & exploring AI/ML fundamentals",
+      "2026: E-Cell Technical Coordinator, Web & ML projects, AWS/DevOps",
+      "NOW: Focused on AI/ML + Automation engineer positioning"
+    ],
+    actionTarget: "journey"
+  },
+  focus: {
+    command: "focus",
+    output: [
+      "Core Interests: AI/ML, coding, building AI-powered applications, UI, automation, software engineering",
+      "Positioning: Connect AI with software and automation to turn ideas into useful products."
+    ],
+    actionTarget: "about"
+  },
+  status: {
+    command: "status",
+    output: [
+      "● Status: Building something new...",
+      "● System: Ready & Responsive",
+      "● Focus: Available for internships, entry roles, and collaborative projects"
+    ],
+    actionTarget: "contact"
+  },
+  contact: {
+    command: "contact",
+    output: [
+      "Email: priyanka.aiml.eng@gmail.com",
+      "GitHub: github.com/priyanka-aiml",
+      "LinkedIn: linkedin.com/in/priyanka-aiml",
+      "Let's build something intelligent."
+    ],
+    actionTarget: "contact"
+  }
+};

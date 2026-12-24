@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 // 1. Zone 1: Neural AI Network Sphere & Core (Z: 0) — Matching DESIGN_REFERENCE.png
-function LuminousAICore({ mouse }) {
+const LuminousAICore = React.memo(function LuminousAICore({ mouse }) {
   const group = useRef();
   const innerSphere = useRef();
   const neuralMesh = useRef();
@@ -104,10 +104,10 @@ function LuminousAICore({ mouse }) {
       </mesh>
     </group>
   );
-}
+});
 
 // 2. Zone 2: About Spatial Sculpture (Z: -25) — Sculptural frosted forms
-function AboutSculpture() {
+const AboutSculpture = React.memo(function AboutSculpture() {
   const group = useRef();
   useFrame((state, delta) => {
     if (group.current) {
@@ -155,10 +155,10 @@ function AboutSculpture() {
       </mesh>
     </group>
   );
-}
+});
 
 // 3. Zone 3: Tech Constellation (Z: -50) — Soft orbital satellite spheres
-function TechConstellation() {
+const TechConstellation = React.memo(function TechConstellation() {
   const group = useRef();
   const satellites = useMemo(() => {
     return Array.from({ length: 8 }).map((_, i) => ({
@@ -197,10 +197,10 @@ function TechConstellation() {
       </group>
     </group>
   );
-}
+});
 
 // 4. Zone 4: Projects Architectural Gallery (Z: -75) — Soft architectural plinths
-function ProjectsGallery() {
+const ProjectsGallery = React.memo(function ProjectsGallery() {
   return (
     <group position={[0, -2.8, -75]}>
       <mesh position={[0, 0, 0]}>
@@ -213,10 +213,10 @@ function ProjectsGallery() {
       </mesh>
     </group>
   );
-}
+});
 
 // 5. Zone 5: Journey Illuminated Path (Z: -100) — Calm glowing spline
-function JourneyIllumination() {
+const JourneyIllumination = React.memo(function JourneyIllumination() {
   const curve = useMemo(() => {
     const points = [];
     for (let i = 0; i <= 20; i++) {
@@ -241,10 +241,10 @@ function JourneyIllumination() {
       ))}
     </group>
   );
-}
+});
 
 // 6. Zone 6: Achievements Pedestals (Z: -125)
-function AchievementsPlinths() {
+const AchievementsPlinths = React.memo(function AchievementsPlinths() {
   return (
     <group position={[0, -2.2, -125]}>
       <mesh position={[-3.6, 0, 0]}>
@@ -257,10 +257,10 @@ function AchievementsPlinths() {
       </mesh>
     </group>
   );
-}
+});
 
 // 7. Zone 7: Terminal Console Mesh (Z: -150)
-function TerminalPlatform() {
+const TerminalPlatform = React.memo(function TerminalPlatform() {
   return (
     <group position={[0, -2.2, -150]}>
       <mesh>
@@ -269,10 +269,10 @@ function TerminalPlatform() {
       </mesh>
     </group>
   );
-}
+});
 
 // 8. Zone 8: Contact Luminous Gateway (Z: -175) — Soft architectural energy ribbons
-function LuminousGateway() {
+const LuminousGateway = React.memo(function LuminousGateway() {
   const torus1 = useRef();
   const torus2 = useRef();
 
@@ -293,7 +293,7 @@ function LuminousGateway() {
       </mesh>
     </group>
   );
-}
+});
 
 // 9. Camera Controller with smooth cinematic transitions
 function CameraRig({ scrollProgress, mouse }) {
@@ -321,7 +321,7 @@ function CameraRig({ scrollProgress, mouse }) {
 }
 
 // 10. Calm Diffused Starfield Atmosphere
-function CalmStarfield() {
+const CalmStarfield = React.memo(function CalmStarfield() {
   const pointsRef = useRef();
   const { pos, col } = useMemo(() => {
     const count = 350;
@@ -329,16 +329,17 @@ function CalmStarfield() {
     const c = new Float32Array(count * 3);
     const c1 = new THREE.Color('#a78bfa');
     const c2 = new THREE.Color('#7dd3fc');
+    const tempColor = new THREE.Color();
 
     for (let i = 0; i < count; i++) {
       p[i * 3] = (Math.random() - 0.5) * 50;
       p[i * 3 + 1] = (Math.random() - 0.5) * 35;
       p[i * 3 + 2] = Math.random() * -230 + 15;
 
-      const m = c1.clone().lerp(c2, Math.random());
-      c[i * 3] = m.r;
-      c[i * 3 + 1] = m.g;
-      c[i * 3 + 2] = m.b;
+      tempColor.copy(c1).lerp(c2, Math.random());
+      c[i * 3] = tempColor.r;
+      c[i * 3 + 1] = tempColor.g;
+      c[i * 3 + 2] = tempColor.b;
     }
     return { pos: p, col: c };
   }, []);
@@ -356,12 +357,13 @@ function CalmStarfield() {
       <pointsMaterial size={0.045} vertexColors transparent opacity={0.3} sizeAttenuation />
     </points>
   );
-}
+});
 
 export default function WorldScene({ scrollProgress, mouse }) {
   return (
     <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-[#07080c]">
       <Canvas
+        dpr={[1, 2]}
         camera={{ position: [0, 0, 6.0], fov: 45, near: 0.1, far: 300 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       >

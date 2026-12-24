@@ -54,7 +54,7 @@ export default function App() {
 
     const zoneIndex = Math.min(
       NAV_LINKS.length - 1,
-      Math.floor(progress * NAV_LINKS.length)
+      Math.round(progress * NAV_LINKS.length -1)
     );
     setActiveZone(NAV_LINKS[zoneIndex].id);
   };

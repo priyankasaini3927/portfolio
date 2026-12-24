@@ -1,6 +1,6 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check } from 'lucide-react';
+import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, Layers3, Database, Cloud, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../Icons';
 import Hero from '../hero/Hero';
 const ProjectShowcase = lazy(() => import('../ProjectShowcase'));
@@ -12,6 +12,15 @@ const ABOUT_ICON_MAP = {
   BrainCircuit,
   Code2,
   Workflow,
+};
+
+const TECH_ICON_MAP = {
+  BrainCircuit,
+  Workflow,
+  Layers3,
+  Database,
+  Cloud,
+  Code2,
 };
 
 export default function SpatialHUD({ activeZone, onNavigate }) {
@@ -135,7 +144,7 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1300px] pointer-events-auto"
           >
-            <div className="glass-card p-10 sm:p-14 rounded-[36px]">
+            <div className="glass-card p-6 sm:p-10 lg:p-14 rounded-[36px] max-h-[calc(100dvh-9rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:max-h-none md:overflow-visible">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
                   <span className="text-xs font-medium uppercase tracking-widest text-purple-300 block mb-2">
@@ -153,32 +162,64 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
                   </div>
                 ) : (
                   <div className="text-xs text-slate-400">
-                    Hover to highlight technologies
+                    Hover, focus, or tap a technology
                   </div>
                 )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {TECH_STACK.map((cat, idx) => (
-                  <div key={cat.category} className="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-purple-400/30 transition-all">
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-heading font-medium text-sm text-white">{cat.category}</h4>
-                      <span className="text-xs text-slate-500">0{idx + 1}</span>
+                {TECH_STACK.map((cat, idx) => {
+                  const IconComponent = TECH_ICON_MAP[cat.iconName] || Sparkles;
+                  const isPrimary = idx < 2;
+                  return (
+                    <div
+                      key={cat.category}
+                      className={`p-6 rounded-3xl border transition-all ${
+                        isPrimary
+                          ? 'bg-purple-500/[0.04] border-purple-400/25 hover:border-purple-400/45'
+                          : 'bg-white/[0.02] border-white/[0.06] hover:border-purple-400/30'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                              isPrimary
+                                ? 'bg-purple-500/15 border border-purple-400/30 text-purple-300'
+                                : 'bg-white/[0.04] border border-white/[0.08] text-slate-300'
+                            }`}
+                          >
+                            <IconComponent size={16} />
+                          </div>
+                          <h4 className="font-heading font-medium text-sm text-white">{cat.category}</h4>
+                        </div>
+                        <span className="text-xs text-slate-500">0{idx + 1}</span>
+                      </div>
+                      <p className="text-slate-400 text-xs mb-4 leading-relaxed font-normal min-h-[32px]">{cat.description}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {cat.skills.map((s) => {
+                          const isSelected = selectedTech?.name === s.name && selectedTech?.category === cat.category;
+                          return (
+                            <button
+                              key={s.name}
+                              type="button"
+                              onMouseEnter={() => setSelectedTech({ name: s.name, category: cat.category, description: cat.description })}
+                              onFocus={() => setSelectedTech({ name: s.name, category: cat.category, description: cat.description })}
+                              onClick={() => setSelectedTech({ name: s.name, category: cat.category, description: cat.description })}
+                              className={`px-3 py-1 rounded-full border text-xs font-normal transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+                                isSelected
+                                  ? 'bg-purple-500/20 border-purple-400/50 text-white'
+                                  : 'bg-white/[0.03] hover:bg-purple-500/15 border-white/[0.06] hover:border-purple-400/30 text-slate-200'
+                              }`}
+                            >
+                              {s.name}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <p className="text-slate-400 text-xs mb-4 leading-relaxed font-normal min-h-[32px]">{cat.description}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cat.skills.map((s) => (
-                        <button
-                          key={s.name}
-                          onMouseEnter={() => setSelectedTech({ name: s.name, category: cat.category, description: cat.description })}
-                          className="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-purple-500/15 border border-white/[0.06] hover:border-purple-400/30 text-xs font-normal text-slate-200 transition-all"
-                        >
-                          {s.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </motion.div>

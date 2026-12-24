@@ -86,68 +86,75 @@ export const ABOUT_CARDS = [
     ]
   }
 ];
+
 export const TECH_STACK = [
   {
-    category: "Programming",
-    iconName: "Code2",
-    description: "Core languages used for algorithms, software development, and scripting.",
-    skills: [
-      { name: "Python", highlight: "Primary" },
-      { name: "JavaScript", highlight: "Web" },
-      { name: "C", highlight: "Foundations" },
-    ]
-  },
-  {
-    category: "AI / ML",
+    category: "AI & Machine Learning",
     iconName: "BrainCircuit",
-    description: "Libraries and tools for data handling, feature engineering, and model training.",
+    description: "Libraries and techniques for data processing, feature extraction, and practical machine learning.",
     skills: [
-      { name: "NumPy", highlight: "Math" },
-      { name: "Pandas", highlight: "Data" },
-      { name: "Scikit-learn", highlight: "ML Models" },
-      { name: "Machine Learning", highlight: "Algorithms" },
+      { name: "Python" },
+      { name: "NumPy" },
+      { name: "Pandas" },
+      { name: "Scikit-learn" },
+      { name: "TF-IDF" },
+      { name: "Classification" },
     ]
   },
   {
-    category: "Web Development",
-    iconName: "Layers3",
-    description: "Modern frontend frameworks and backend web service tools.",
-    skills: [
-      { name: "React", highlight: "UI" },
-      { name: "FastAPI", highlight: "APIs" },
-      { name: "Flask", highlight: "Backend" },
-      { name: "HTML", highlight: "Structure" },
-      { name: "CSS", highlight: "Styling" },
-    ]
-  },
-  {
-    category: "Database",
-    iconName: "Database",
-    description: "Data persistence systems for structured records and document storage.",
-    skills: [
-      { name: "MySQL", highlight: "Relational" },
-      { name: "MongoDB", highlight: "NoSQL" },
-    ]
-  },
-  {
-    category: "Cloud / DevOps",
-    iconName: "Cloud",
-    description: "Infrastructure, source control, and containerization tooling.",
-    skills: [
-      { name: "AWS", highlight: "Cloud" },
-      { name: "Git", highlight: "VCS" },
-      { name: "GitHub", highlight: "Code" },
-      { name: "Docker", highlight: "Containers" },
-      { name: "Jenkins", highlight: "CI/CD" },
-    ]
-  },
-  {
-    category: "Automation",
+    category: "AI Automation & Workflows",
     iconName: "Workflow",
-    description: "Workflow orchestration platforms and web API integration protocols.",
+    description: "Tools and integration methods for connecting intelligent services and automating workflows.",
     skills: [
-      { name: "n8n", highlight: "Workflows" },
-      { name: "APIs", highlight: "REST/Webhooks" },
+      { name: "n8n" },
+      { name: "REST APIs" },
+      { name: "Webhooks" },
+      { name: "GitHub API" },
+    ]
+  },
+  {
+    category: "Backend & Frameworks",
+    iconName: "Layers3",
+    description: "Frameworks and libraries for building application interfaces, backend services, and interactive applications.",
+    skills: [
+      { name: "FastAPI" },
+      { name: "Flask" },
+      { name: "React" },
+      { name: "Streamlit" },
+      { name: "Tailwind CSS" },
+    ]
+  },
+  {
+    category: "Databases",
+    iconName: "Database",
+    description: "Relational and document databases used for application data storage and management.",
+    skills: [
+      { name: "MySQL" },
+      { name: "MongoDB" },
+    ]
+  },
+  {
+    category: "Developer Tools",
+    iconName: "Cloud",
+    description: "Tools for version control, development, containerization, API testing, and CI/CD workflows.",
+    skills: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Docker" },
+      { name: "VS Code" },
+      { name: "Postman" },
+      { name: "Jenkins" },
+    ]
+  },
+  {
+    category: "Programming Foundations",
+    iconName: "Code2",
+    description: "Programming and web fundamentals supporting software development.",
+    skills: [
+      { name: "C" },
+      { name: "JavaScript" },
+      { name: "HTML" },
+      { name: "CSS" },
     ]
   }
 ];

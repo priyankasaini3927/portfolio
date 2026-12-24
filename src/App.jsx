@@ -220,15 +220,17 @@ export default function App() {
       {/* 1. Loading sequence */}
       <LoadingScreen progress={loadProgress} isLoaded={isLoaded} />
 
-      {/* 2. Full 3D World Canvas */}
-      <ErrorBoundary
-        fallbackTitle="3D Spatial Scene Unavailable"
-        fallbackMessage="The WebGL 3D environment could not be rendered on this device. All portfolio sections remain accessible."
-      >
-        <Suspense fallback={<div className="fixed inset-0 w-full h-full z-0 bg-[#07080c]" />}>
-          <WorldScene scrollProgress={scrollProgress} mouse={mouse} />
-        </Suspense>
-      </ErrorBoundary>
+        {/* 2. Full 3D World Canvas (deferred until loading sequence completes) */}
+        {isLoaded && (
+          <ErrorBoundary
+            fallbackTitle="3D Spatial Scene Unavailable"
+            fallbackMessage="The WebGL 3D environment could not be rendered on this device. All portfolio sections remain accessible."
+          >
+            <Suspense fallback={<div className="fixed inset-0 w-full h-full z-0 bg-[#07080c]" />}>
+              <WorldScene scrollProgress={scrollProgress} mouse={mouse} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
 
       {/* 3. Synchronized Interactive Spatial HUD Layer */}
       <SpatialHUD activeZone={activeZone} onNavigate={navigateToZone} />

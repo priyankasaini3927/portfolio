@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../Icons';
 import Hero from '../hero/Hero';
-import ProjectShowcase from '../ProjectShowcase';
-import JourneyTimeline3D from '../JourneyTimeline3D';
+const ProjectShowcase = lazy(() => import('../ProjectShowcase'));
+const JourneyTimeline3D = lazy(() => import('../JourneyTimeline3D'));
 import ErrorBoundary from './ErrorBoundary';
 import { PERSONAL_INFO, ABOUT_CARDS, TECH_STACK, PROJECTS, JOURNEY_TIMELINE, ACHIEVEMENTS, TERMINAL_COMMANDS } from '../../data/portfolioData';
 
@@ -201,8 +201,17 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1360px] pointer-events-auto"
           >
-            <ErrorBoundary fallbackTitle="Engineering Journey" fallbackMessage="Journey timeline initialized safely. Click retry to reload full spatial timeline.">
-              <JourneyTimeline3D />
+            <ErrorBoundary
+              fallbackTitle="Engineering Journey"
+              fallbackMessage="Journey timeline initialized safely. Click retry to reload full spatial timeline."
+            >
+              <Suspense fallback={
+                <div className="glass-card p-10 text-center text-slate-300">
+                  Loading 3D journey...
+                </div>
+              }>
+                <JourneyTimeline3D />
+              </Suspense>
             </ErrorBoundary>
           </motion.div>
         )}

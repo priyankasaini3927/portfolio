@@ -17,10 +17,20 @@ export default function App() {
   const scrollContainerRef = useRef(null);
   const mouse = useRef({ x: 0, y: 0 });
   const activeZoneRef = useRef(activeZone);
+  const settleTimeoutRef = useRef(null);
+  const isTouchActiveRef = useRef(false);
 
   useEffect(() => {
     activeZoneRef.current = activeZone;
   }, [activeZone]);
+
+  useEffect(() => {
+    return () => {
+      if (settleTimeoutRef.current !== null) {
+        clearTimeout(settleTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // 1. Loading sequence
   useEffect(() => {
@@ -66,7 +76,37 @@ export default function App() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // 3. Scroll progress calculation
+  // 3. Scroll progress calculation & natural section settling
+  const scheduleSettle = useCallback(() => {
+    if (settleTimeoutRef.current !== null) {
+      clearTimeout(settleTimeoutRef.current);
+    }
+
+    settleTimeoutRef.current = setTimeout(() => {
+      settleTimeoutRef.current = null;
+      if (isTouchActiveRef.current || !scrollContainerRef.current) return;
+
+      const el = scrollContainerRef.current;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      if (maxScroll <= 0) return;
+
+      const maxIndex = Math.max(0, NAV_LINKS.length - 1);
+      if (maxIndex === 0) return;
+
+      const progress = Math.max(0, Math.min(1, el.scrollTop / maxScroll));
+      const nearestIdx = Math.max(0, Math.min(maxIndex, Math.round(progress * maxIndex)));
+      const targetTop = (nearestIdx / maxIndex) * maxScroll;
+
+      if (Math.abs(el.scrollTop - targetTop) <= 1.5) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }, 180);
+  }, []);
+
   const handleScroll = (e) => {
     const el = e.target;
     const maxScroll = el.scrollHeight - el.clientHeight;
@@ -78,15 +118,22 @@ export default function App() {
     const maxIndex = Math.max(0, NAV_LINKS.length - 1);
     const zoneIndex = Math.max(0, Math.min(maxIndex, Math.round(progress * maxIndex)));
     const targetZone = NAV_LINKS[zoneIndex];
-    if (targetZone) {
+    if (targetZone && targetZone.id !== activeZoneRef.current) {
       setActiveZone(targetZone.id);
     }
+
+    scheduleSettle();
   };
 
   // 4. Waypoint Leap
   const navigateToZone = useCallback((id) => {
     const targetIdx = NAV_LINKS.findIndex((l) => l.id === id);
     if (targetIdx === -1) return;
+
+    if (settleTimeoutRef.current !== null) {
+      clearTimeout(settleTimeoutRef.current);
+      settleTimeoutRef.current = null;
+    }
 
     setActiveZone(id);
     if (scrollContainerRef.current) {
@@ -95,9 +142,10 @@ export default function App() {
       const maxScroll =
         scrollContainerRef.current.scrollHeight - scrollContainerRef.current.clientHeight;
       if (maxScroll > 0) {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         scrollContainerRef.current.scrollTo({
           top: targetProgress * maxScroll,
-          behavior: 'smooth',
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       }
     }
@@ -134,6 +182,38 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [navigateToZone]);
 
+  // 6. Forward wheel/trackpad events from HUD overlays to the spatial scroll driver
+  useEffect(() => {
+    const handleWheel = (e) => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+
+      // If the event is already directly on the scroll container, let native scrolling handle it
+      if (e.target === container) return;
+
+      // Allow inner scrollable elements (e.g. terminal history) to scroll if they have overflow
+      let el = e.target instanceof Element ? e.target : null;
+      while (el && el !== document.body) {
+        if (el === container) break;
+        const style = window.getComputedStyle(el);
+        const overflowY = style.overflowY;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight) {
+          const canScrollUp = e.deltaY < 0 && el.scrollTop > 0;
+          const canScrollDown = e.deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+          if (canScrollUp || canScrollDown) return;
+        }
+        el = el.parentElement;
+      }
+
+      if (e.deltaY !== 0) {
+        container.scrollTop += e.deltaY;
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: true });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative w-screen h-dvh overflow-hidden bg-[#030407] text-white">
@@ -163,8 +243,22 @@ export default function App() {
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
+        onTouchStart={() => {
+          isTouchActiveRef.current = true;
+          if (settleTimeoutRef.current !== null) {
+            clearTimeout(settleTimeoutRef.current);
+            settleTimeoutRef.current = null;
+          }
+        }}
+        onTouchEnd={() => {
+          isTouchActiveRef.current = false;
+          scheduleSettle();
+        }}
+        onTouchCancel={() => {
+          isTouchActiveRef.current = false;
+          scheduleSettle();
+        }}
         className="fixed inset-0 z-10 overflow-y-auto pointer-events-auto custom-scroll-driver"
-        style={{ scrollBehavior: 'smooth' }}
       >
         <div className="h-[750vh] w-full pointer-events-none" />
       </div>

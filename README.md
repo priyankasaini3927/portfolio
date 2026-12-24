@@ -26,5 +26,3 @@ The current project content is intentionally limited to the information already 
 - QR Code Generator
 - SQL Basic Certificate
 - E-Cell Technical Coordinator
-
-Do not add fake metrics, links, achievements or skill levels.

@@ -13,7 +13,9 @@ export const PERSONAL_INFO = {
   heroSecondaryBadge: "AI Automation Engineer",
   heroDescription:
     "I'm a B.Tech student in AI & Data Science, interested in building intelligent applications through machine learning, backend development, and automation.",
-  aboutParagraph: "I'm an AI & Data Science engineering student focused on building intelligent applications, learning machine learning through real projects, and turning ideas into useful software and automation.",
+  aboutHeadline: "I learn by building, experimenting, and solving real problems.",
+  aboutParagraph:
+    "I'm a B.Tech student in AI & Data Science who enjoys turning ideas into practical software. I explore machine learning through hands-on projects and combine Python, backend development, and automation to build applications that are useful, understandable, and continuously improving.",
 
   // Placeholders that can easily be updated in one place:
   email: "rajendrasaini77987@gmail.com", // EMAIL_PLACEHOLDER
@@ -45,29 +47,45 @@ export const ABOUT_CARDS = [
   {
     id: "aiml",
     title: "AI / ML",
-    subtitle: "Model Integration & Applied Intelligence",
-    description: "Building and integrating ML-powered solutions to solve structured problems, experiment with algorithms, and learn from data.",
+    subtitle: "Machine Learning & Applied Intelligence",
+    description: "Exploring machine learning algorithms and building data-driven solutions through practical projects.",
     iconName: "BrainCircuit",
-    tags: ["Scikit-learn", "Classification", "Data Modeling"]
+    tags: [
+      "Python",
+      "Scikit-learn",
+      "TF-IDF",
+      "Classification",
+      "Model Evaluation"
+    ]
   },
   {
     id: "engineering",
-    title: "Engineering",
-    subtitle: "Full-Stack Software Applications",
-    description: "Turning ideas into usable software applications with clean interfaces, modular architectures, and structured API endpoints.",
+    title: "Backend & Application Engineering",
+    subtitle: "Python APIs & Application Development",
+    description: "Developing application logic, backend services, and interfaces that connect different parts of a software product.",
     iconName: "Code2",
-    tags: ["React", "FastAPI", "Flask", "Python"]
+    tags: [
+      "Python",
+      "FastAPI",
+      "Flask",
+      "React",
+      "MySQL"
+    ]
   },
   {
     id: "automation",
-    title: "Automation",
-    subtitle: "Connected Workflows & Pipelines",
-    description: "Connecting AI, APIs, and workflows to automate repetitive tasks and streamline software deployments and integrations.",
+    title: "AI Automation",
+    subtitle: "Intelligent Workflows & Integrations",
+    description: "Connecting APIs, AI capabilities, and automation workflows to reduce repetitive tasks and build connected systems.",
     iconName: "Workflow",
-    tags: ["n8n", "REST APIs", "Docker", "DevOps"]
+    tags: [
+      "n8n",
+      "REST APIs",
+      "Docker",
+      "GitHub API"
+    ]
   }
 ];
-
 export const TECH_STACK = [
   {
     category: "Programming",

@@ -8,6 +8,12 @@ const JourneyTimeline3D = lazy(() => import('../JourneyTimeline3D'));
 import ErrorBoundary from './ErrorBoundary';
 import { PERSONAL_INFO, ABOUT_CARDS, TECH_STACK, PROJECTS, JOURNEY_TIMELINE, ACHIEVEMENTS, TERMINAL_COMMANDS } from '../../data/portfolioData';
 
+const ABOUT_ICON_MAP = {
+  BrainCircuit,
+  Code2,
+  Workflow,
+};
+
 export default function SpatialHUD({ activeZone, onNavigate }) {
   const [copied, setCopied] = useState(false);
   const [selectedTech, setSelectedTech] = useState(null);
@@ -74,13 +80,13 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1300px] pointer-events-auto"
           >
-            <div className="glass-card p-10 sm:p-14 rounded-[36px]">
+            <div className="glass-card p-6 sm:p-10 lg:p-14 rounded-[36px] max-h-[calc(100dvh-9rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:max-h-none md:overflow-visible">
               <div className="max-w-3xl mb-10">
                 <span className="text-xs font-medium uppercase tracking-widest text-purple-300 block mb-2">
                   About
                 </span>
                 <h2 className="font-heading font-medium text-3xl sm:text-4xl text-white leading-tight mb-4">
-                  “I build intelligent applications at the intersection of AI, software and automation.”
+                  {PERSONAL_INFO.aboutHeadline}
                 </h2>
                 <p className="text-slate-300 text-base leading-relaxed font-normal">
                   {PERSONAL_INFO.aboutParagraph}
@@ -89,28 +95,31 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
 
               {/* 3 Calm Capability Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {ABOUT_CARDS.map((card, idx) => (
-                  <div key={card.id} className="p-7 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-purple-400/30 transition-all flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center text-purple-300">
-                          {idx === 0 ? <BrainCircuit size={18} /> : idx === 1 ? <Code2 size={18} /> : <Workflow size={18} />}
+                {ABOUT_CARDS.map((card, idx) => {
+                  const IconComponent = ABOUT_ICON_MAP[card.iconName] || Sparkles;
+                  return (
+                    <div key={card.id} className="p-7 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-purple-400/30 transition-all flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center text-purple-300">
+                            <IconComponent size={18} />
+                          </div>
+                          <span className="text-xs text-slate-500 font-medium">0{idx + 1}</span>
                         </div>
-                        <span className="text-xs text-slate-500 font-medium">0{idx + 1}</span>
+                        <h3 className="font-heading font-medium text-lg text-white mb-1">{card.title}</h3>
+                        <div className="text-xs text-purple-300 mb-3">{card.subtitle}</div>
+                        <p className="text-slate-400 text-xs leading-relaxed mb-6 font-normal">{card.description}</p>
                       </div>
-                      <h3 className="font-heading font-medium text-lg text-white mb-1">{card.title}</h3>
-                      <div className="text-xs text-purple-300 mb-3">{card.subtitle}</div>
-                      <p className="text-slate-400 text-xs leading-relaxed mb-6 font-normal">{card.description}</p>
+                      <div className="pt-3 border-t border-white/[0.05] flex flex-wrap gap-1.5">
+                        {card.tags.map((t) => (
+                          <span key={t} className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.03] text-slate-300 font-normal">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="pt-3 border-t border-white/[0.05] flex flex-wrap gap-1.5">
-                      {card.tags.map((t) => (
-                        <span key={t} className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.03] text-slate-300 font-normal">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </motion.div>

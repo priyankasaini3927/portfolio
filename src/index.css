@@ -145,3 +145,26 @@ h1, h2, h3, h4, .font-heading {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(167, 139, 250, 0.1);
   backdrop-filter: blur(24px);
 }
+
+/* Keyboard Focus Visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

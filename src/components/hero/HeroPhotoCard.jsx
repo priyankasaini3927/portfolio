@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { BrainCircuit } from 'lucide-react';
 
 export default function HeroPhotoCard() {
   const [imageError, setImageError] = useState(false);
@@ -25,9 +24,9 @@ export default function HeroPhotoCard() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  // Parallax tilt adjustments (max +/- 4deg)
-  const tiltX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
-  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
+  // Parallax tilt adjustments (base 3deg / -14deg with max +/- 4deg)
+  const tiltX = useTransform(smoothY, [-0.5, 0.5], [7, -1]);
+  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-18, -10]);
 
   const handleMouseMove = (e) => {
     if (reducedMotion || !wrapperRef.current) return;
@@ -79,12 +78,10 @@ export default function HeroPhotoCard() {
                   transformStyle: 'preserve-3d',
                 }
               : {
-                  rotateY: -14,
-                  rotateX: 3,
-                  rotateZ: -5,
-                  skewX: -6,
                   rotateX: tiltX,
                   rotateY: tiltY,
+                  rotateZ: -5,
+                  skewX: -6,
                   transformStyle: 'preserve-3d',
                 }
           }

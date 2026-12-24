@@ -1,20 +1,22 @@
 // Centralized data and configuration for Priyanka's AI/ML + Automation Engineer Portfolio
 
 export const PERSONAL_INFO = {
-  name: "Priyanka",
+  name: "Priyanka Saini",
   primaryRole: "AI/ML Engineer",
-  secondaryRole: "Automation Engineer",
+  secondaryRole: "AI Automation Engineer",
   education: "B.Tech in AI & Data Science",
   tagline: "Currently building with AI + Automation",
-  heroHeading: "Hi, I'm",
-  heroName: "Priyanka",
+  heroHeading: "Hello...! I'm",
+  heroName: "Priyanka Saini",
+  heroHeadline: "Turning Ideas Into Intelligent Products.",
   heroSubtitle: "AI/ML Engineer",
-  heroSecondaryBadge: "Automation & Software",
-  heroDescription: "Building intelligent systems, AI-powered applications & automated workflows.",
+  heroSecondaryBadge: "AI Automation Engineer",
+  heroDescription:
+    "I'm a B.Tech student in AI & Data Science, interested in building intelligent applications through machine learning, backend development, and automation.",
   aboutParagraph: "I'm an AI & Data Science engineering student focused on building intelligent applications, learning machine learning through real projects, and turning ideas into useful software and automation.",
 
   // Placeholders that can easily be updated in one place:
-  email: "sainipriyanka3927@gmail.com", // EMAIL_PLACEHOLDER
+  email: "rajendrasaini77987@gmail.com", // EMAIL_PLACEHOLDER
   githubUrl: "https://github.com/priyankasaini3927", // GITHUB_URL_PLACEHOLDER
   linkedinUrl: "https://www.linkedin.com/in/priyanka-saini-460511261", // LINKEDIN_URL_PLACEHOLDER
   resumeUrl: "#", // RESUME_URL_PLACEHOLDER
@@ -32,12 +34,11 @@ export const NAV_LINKS = [
 ];
 
 export const FLOATING_TAGS = [
-  { text: "AI", x: "8%", y: "16%", delay: 0.1 },
-  { text: "ML", x: "80%", y: "18%", delay: 0.2 },
-  { text: "Automation", x: "84%", y: "65%", delay: 0.3 },
-  { text: "Build", x: "6%", y: "78%", delay: 0.4 },
-  { text: "Train", x: "12%", y: "48%", delay: 0.5 },
-  { text: "Deploy", x: "80%", y: "44%", delay: 0.6 },
+  { text: "Python", x: "8%", y: "16%", delay: 0.1 },
+  { text: "Machine Learning", x: "76%", y: "18%", delay: 0.2 },
+  { text: "AI Automation", x: "80%", y: "65%", delay: 0.3 },
+  { text: "Backend Engineering", x: "6%", y: "78%", delay: 0.4 },
+  { text: "Intelligent Systems", x: "10%", y: "48%", delay: 0.5 },
 ];
 
 export const ABOUT_CARDS = [
@@ -76,7 +77,6 @@ export const TECH_STACK = [
       { name: "Python", highlight: "Primary" },
       { name: "JavaScript", highlight: "Web" },
       { name: "C", highlight: "Foundations" },
-      { name: "Java", highlight: "OOP" },
     ]
   },
   {
@@ -157,8 +157,8 @@ export const PROJECTS = [
       { label: "Database", detail: "MongoDB Issue Collections" },
       { label: "Dashboard", detail: "Streamlit Operations UI" },
     ],
-    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
-    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
+    githubUrl: "https://github.com/priyankasaini3927/Smart-Compliant-Analyzer", // GITHUB_URL_PLACEHOLDER
+    liveDemoUrl: "", // LIVE_DEMO_URL_PLACEHOLDER
     image: "/projects/complaint-analyzer.png",
   },
   {
@@ -182,7 +182,7 @@ export const PROJECTS = [
       { label: "Containers", detail: "Dockerized Images" },
       { label: "Pipeline", detail: "Jenkins on AWS" }
     ],
-    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
+    githubUrl: "https://github.com/priyankasaini3927/DeployHub", // GITHUB_URL_PLACEHOLDER
     liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
     image: "/projects/deployhub.png",
   },
@@ -207,7 +207,7 @@ export const PROJECTS = [
       { label: "Storage", detail: "MySQL Relational DB" },
       { label: "Hosting", detail: "AWS Cloud" }
     ],
-    githubUrl: "#", // GITHUB_URL_PLACEHOLDER
+    githubUrl: "https://github.com/priyankasaini3927/QR-Code-Generator-Management-System", // GITHUB_URL_PLACEHOLDER
     liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
     image: "/projects/qr-generator.png",
   }

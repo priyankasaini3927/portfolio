@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, Layers3, Database, Cloud, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../Icons';
@@ -33,6 +33,15 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
     { command: 'whoami', output: TERMINAL_COMMANDS.whoami.output }
   ]);
   const [termInput, setTermInput] = useState('');
+  const [cmdHistory, setCmdHistory] = useState(['whoami']);
+  const [historyIdx, setHistoryIdx] = useState(-1);
+  const termOutputRef = useRef(null);
+
+  useEffect(() => {
+    if (termOutputRef.current) {
+      termOutputRef.current.scrollTop = termOutputRef.current.scrollHeight;
+    }
+  }, [termHistory]);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -40,22 +49,106 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleTermCommand = (cmdKey, shouldJump = false) => {
-    const key = cmdKey.toLowerCase().trim().replace('$', '').trim();
-    const data = TERMINAL_COMMANDS[key];
+  const handleTermCommand = (cmdKey) => {
+    const key = cmdKey.toLowerCase().trim().replace(/^\$/, '').trim();
+    if (!key) return;
 
+    setCmdHistory((prev) => (prev[prev.length - 1] === key ? prev : [...prev, key]));
+    setHistoryIdx(-1);
+
+    if (key === 'clear') {
+      setTermCmd(null);
+      setTermHistory([]);
+      setTermInput('');
+      return;
+    }
+
+    if (key === 'help') {
+      setTermCmd(null);
+      setTermHistory((prev) => [
+        ...prev,
+        {
+          command: 'help',
+          output: [
+            "Available commands:",
+            "  whoami   - Identity, role, and mission",
+            "  skills   - Technical stack & tools",
+            "  projects - Featured engineering projects",
+            "  journey  - Learning & building timeline",
+            "  focus    - Core interests & approach",
+            "  status   - Current availability",
+            "  contact  - Email, GitHub, and LinkedIn",
+            "  help     - Show this command list",
+            "  clear    - Clear terminal output"
+          ]
+        }
+      ]);
+      setTermInput('');
+      return;
+    }
+
+    const data = TERMINAL_COMMANDS[key];
     if (data) {
       setTermCmd(key);
       setTermHistory((prev) => [...prev, { command: data.command, output: data.output }]);
-      if (shouldJump && data.actionTarget && onNavigate) {
-        onNavigate(data.actionTarget);
-      }
-    } else if (key === 'clear') {
-      setTermHistory([]);
     } else {
-      setTermHistory((prev) => [...prev, { command: key, output: [`Command not recognized: "${key}"`] }]);
+      setTermCmd(null);
+      setTermHistory((prev) => [
+        ...prev,
+        {
+          command: key,
+          output: [`Command not recognized: "${key}". Type 'help' to see available commands.`]
+        }
+      ]);
     }
     setTermInput('');
+  };
+
+  const handleTermKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      if (termInput.trim()) {
+        handleTermCommand(termInput);
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowUp') {
+      if (cmdHistory.length === 0) return;
+      e.preventDefault();
+      const nextIdx = historyIdx === -1 ? cmdHistory.length - 1 : Math.max(0, historyIdx - 1);
+      setHistoryIdx(nextIdx);
+      setTermInput(cmdHistory[nextIdx]);
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      if (historyIdx === -1) return;
+      e.preventDefault();
+      if (historyIdx >= cmdHistory.length - 1) {
+        setHistoryIdx(-1);
+        setTermInput('');
+      } else {
+        const nextIdx = historyIdx + 1;
+        setHistoryIdx(nextIdx);
+        setTermInput(cmdHistory[nextIdx]);
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const prefix = termInput.toLowerCase().trim().replace(/^\$/, '').trim();
+      const allCommands = [...Object.keys(TERMINAL_COMMANDS), 'help', 'clear'];
+      const matches = prefix ? allCommands.filter((c) => c.startsWith(prefix)) : allCommands;
+      if (matches.length === 1) {
+        setTermInput(matches[0]);
+      } else if (matches.length > 1) {
+        setTermHistory((prev) => [
+          ...prev,
+          { command: prefix || 'tab', output: [`Matches: ${matches.join('  ')}`] }
+        ]);
+      }
+    }
   };
 
   const featuredProject = PROJECTS.find((p) => p.featured);
@@ -328,15 +421,17 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
               </div>
 
               <div className="rounded-3xl bg-[#080a11]/90 border border-white/[0.08] overflow-hidden">
-                <div className="px-6 py-3 border-b border-white/[0.06] flex items-center justify-between">
+                <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="text-xs text-slate-400 font-mono">priyanka@portfolio</span>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {Object.keys(TERMINAL_COMMANDS).map((k) => (
                       <button
                         key={k}
-                        onClick={() => handleTermCommand(k, true)}
-                        className={`text-xs px-2.5 py-0.5 rounded-full font-mono transition-colors ${termCmd === k ? 'bg-purple-500/20 text-purple-300' : 'text-slate-400 hover:text-white'
-                          }`}
+                        type="button"
+                        onClick={() => handleTermCommand(k)}
+                        className={`text-xs px-2.5 py-0.5 rounded-full font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 ${
+                          termCmd === k ? 'bg-purple-500/20 text-purple-300' : 'text-slate-400 hover:text-white'
+                        }`}
                       >
                         ${k}
                       </button>
@@ -344,14 +439,17 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
                   </div>
                 </div>
 
-                <div className="p-6 font-mono text-xs min-h-[220px] max-h-[300px] overflow-y-auto flex flex-col justify-between">
+                <div
+                  ref={termOutputRef}
+                  className="p-4 sm:p-6 font-mono text-xs min-h-[220px] max-h-[300px] overflow-y-auto flex flex-col justify-between"
+                >
                   <div className="space-y-3">
                     {termHistory.map((item, idx) => (
                       <div key={idx} className="space-y-1">
-                        <div className="text-purple-300">$ {item.command}</div>
-                        <div className="pl-3 border-l border-purple-500/30 text-slate-300">
+                        <div className="text-purple-300 break-words">$ {item.command}</div>
+                        <div className="pl-3 border-l border-purple-500/30 text-slate-300 space-y-0.5">
                           {item.output.map((l, i) => (
-                            <div key={i}>{l}</div>
+                            <div key={i} className="break-words">{l}</div>
                           ))}
                         </div>
                       </div>
@@ -362,11 +460,12 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
                     <span className="text-purple-400 font-bold">$</span>
                     <input
                       type="text"
+                      aria-label="Developer terminal command input"
                       value={termInput}
                       onChange={(e) => setTermInput(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Enter' && termInput.trim() && handleTermCommand(termInput)}
-                      placeholder="type command..."
-                      className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs"
+                      onKeyDown={handleTermKeyDown}
+                      placeholder="type command (try 'help')..."
+                      className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus-visible:ring-1 focus-visible:ring-purple-400/60 rounded px-1"
                     />
                   </div>
                 </div>

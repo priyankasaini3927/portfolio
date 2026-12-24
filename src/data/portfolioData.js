@@ -290,9 +290,10 @@ export const TERMINAL_COMMANDS = {
   whoami: {
     command: "whoami",
     output: [
-      "Priyanka",
-      "Role: AI/ML Engineer (Primary) • Automation Engineer (Secondary)",
-      "Background: B.Tech in AI & Data Science",
+      "Priyanka Saini",
+      "Role: AI/ML Engineer",
+      "Secondary Focus: AI Automation Engineer",
+      "Education: B.Tech in Artificial Intelligence & Data Science",
       "Mission: Building intelligent applications and automated workflows."
     ],
     actionTarget: "about"
@@ -300,12 +301,12 @@ export const TERMINAL_COMMANDS = {
   skills: {
     command: "skills",
     output: [
-      "Programming: Python, JavaScript, C, Java",
-      "AI / ML: NumPy, Pandas, Scikit-learn, Machine Learning",
-      "Web Dev: React, FastAPI, Flask, HTML, CSS",
-      "Database: MySQL, MongoDB",
-      "Cloud & DevOps: AWS, Git, GitHub, Docker, Jenkins",
-      "Automation: n8n, APIs"
+      "AI & ML: Python, NumPy, Pandas, Scikit-learn, TF-IDF, Classification",
+      "Automation: n8n, REST APIs, Webhooks, GitHub API",
+      "Frameworks: FastAPI, Flask, React, Streamlit, Tailwind CSS",
+      "Databases: MySQL, MongoDB",
+      "Developer Tools: Git, GitHub, Docker, VS Code, Postman, Jenkins",
+      "Programming: C, JavaScript, HTML, CSS"
     ],
     actionTarget: "skills"
   },
@@ -321,35 +322,35 @@ export const TERMINAL_COMMANDS = {
   journey: {
     command: "journey",
     output: [
-      "2025: Started building projects & exploring AI/ML fundamentals",
-      "2026: E-Cell Technical Coordinator, Web & ML projects, AWS/DevOps",
-      "NOW: Focused on AI/ML + Automation engineer positioning"
+      "2025: Started exploring programming and AI/ML fundamentals.",
+      "2026: Built web and machine learning projects; contributed to E-Cell activities.",
+      "NOW: Focused on AI/ML engineering, backend development, and automation."
     ],
     actionTarget: "journey"
   },
   focus: {
     command: "focus",
     output: [
-      "Core Interests: AI/ML, coding, building AI-powered applications, UI, automation, software engineering",
-      "Positioning: Connect AI with software and automation to turn ideas into useful products."
+      "Core Interests: Applied Machine Learning, AI-powered Applications, Backend Engineering, and Workflow Automation.",
+      "Approach: Combining AI, software engineering, and automation to build useful products."
     ],
     actionTarget: "about"
   },
   status: {
     command: "status",
     output: [
-      "● Status: Building something new...",
-      "● System: Ready & Responsive",
-      "● Focus: Available for internships, entry roles, and collaborative projects"
+      "Status: Actively learning and building.",
+      "System: Ready & Responsive.",
+      "Focus: Open to internships, entry-level opportunities, and collaborative projects."
     ],
     actionTarget: "contact"
   },
   contact: {
     command: "contact",
     output: [
-      "Email: priyanka.aiml.eng@gmail.com",
-      "GitHub: github.com/priyanka-aiml",
-      "LinkedIn: linkedin.com/in/priyanka-aiml",
+      "Email: rajendrasaini77987@gmail.com",
+      "GitHub: github.com/priyankasaini3927",
+      "LinkedIn: linkedin.com/in/priyanka-saini-460511261",
       "Let's build something intelligent."
     ],
     actionTarget: "contact"

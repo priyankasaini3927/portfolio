@@ -3,7 +3,7 @@ import React from 'react';
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, retryCount: 0 };
   }
 
   static getDerivedStateFromError(error) {
@@ -13,6 +13,17 @@ export default class ErrorBoundary extends React.Component {
   componentDidCatch(error, errorInfo) {
     console.error("ErrorBoundary caught an exception:", error, errorInfo);
   }
+
+  handleRetry = () => {
+    if (typeof this.props.onRetry === 'function') {
+      this.props.onRetry();
+    }
+    this.setState((prev) => ({
+      hasError: false,
+      error: null,
+      retryCount: prev.retryCount + 1,
+    }));
+  };
 
   render() {
     if (this.state.hasError) {
@@ -25,7 +36,7 @@ export default class ErrorBoundary extends React.Component {
             {this.props.fallbackMessage || "An error occurred while rendering this 3D spatial component. The content remains safe."}
           </p>
           <button
-            onClick={() => this.setState({ hasError: false, error: null })}
+            onClick={this.handleRetry}
             className="px-4 py-2 rounded-full bg-purple-500/20 border border-purple-400/40 text-xs font-medium text-purple-200 hover:bg-purple-500/30 transition-all cursor-pointer"
           >
             Retry Rendering
@@ -34,6 +45,6 @@ export default class ErrorBoundary extends React.Component {
       );
     }
 
-    return this.props.children;
+    return <React.Fragment key={this.state.retryCount}>{this.props.children}</React.Fragment>;
   }
 }

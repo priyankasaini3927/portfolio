@@ -29,65 +29,8 @@ const PROJECT_THEMES = [
   },
 ];
 
-const FALLBACK_PROJECTS = [
-  {
-    id: "smart-complaint-analyzer",
-    number: "01",
-    featured: true,
-    title: "Smart Complaint Analyzer",
-    badge: "Primary Featured Project",
-    tagline: "AI-powered complaint classification and management system.",
-    description: "An AI-assisted complaint classification and triage system built to parse incoming issue text, predict appropriate categories, and route tickets systematically.",
-    technologies: ["Python", "Scikit-learn", "FastAPI", "MongoDB", "Streamlit"],
-    highlights: [
-      "Natural language preprocessing and feature extraction pipeline",
-      "Multi-category issue classification using Scikit-learn models",
-      "FastAPI backend microservice integrated with MongoDB persistence"
-    ],
-    githubUrl: "#",
-    liveDemoUrl: "#",
-    image: "/projects/complaint-analyzer.png",
-  },
-  {
-    id: "deployhub",
-    number: "02",
-    featured: false,
-    title: "DeployHub",
-    badge: "Cloud & DevOps",
-    tagline: "A platform for streamlined application deployment and management.",
-    description: "A centralized platform concept designed for managing deployment lifecycles, containerized environments, and cloud hosting.",
-    technologies: ["React", "Flask", "Docker", "Jenkins", "AWS"],
-    highlights: [
-      "React dashboard interface for deployment triggers and status logs",
-      "Flask backend service coordinating build and deployment steps",
-      "Containerized deployment configuration using Docker"
-    ],
-    githubUrl: "#",
-    liveDemoUrl: "#",
-    image: "/projects/deployhub.png",
-  },
-  {
-    id: "qr-code-generator",
-    number: "03",
-    featured: false,
-    title: "QR Code Generator",
-    badge: "Web & Database Integration",
-    tagline: "QR code generation and management application with database integration.",
-    description: "A web utility application for generating customized QR codes with flexible payload configurations and database logging.",
-    technologies: ["Python", "MySQL", "Flask", "AWS"],
-    highlights: [
-      "Dynamic QR code synthesis engine with custom payload parameters",
-      "Relational record logging and metadata tracking with MySQL",
-      "Flask application server providing RESTful endpoints"
-    ],
-    githubUrl: "#",
-    liveDemoUrl: "#",
-    image: "/projects/qr-generator.png",
-  }
-];
-
 export default function ProjectShowcase() {
-  const activeProjects = PROJECTS && PROJECTS.length > 0 ? PROJECTS : FALLBACK_PROJECTS;
+  const activeProjects = PROJECTS;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [imageErrors, setImageErrors] = useState({});
@@ -251,7 +194,7 @@ export default function ProjectShowcase() {
 
                 {/* Screenshot Display */}
                 <div className="relative w-full h-[calc(100%-32px)] rounded-[16px] overflow-hidden bg-[#070912] flex items-center justify-center">
-                  {!imageErrors[currentProject.id] ? (
+                  {typeof currentProject.image === 'string' && currentProject.image.trim().length > 0 && !imageErrors[currentProject.id] ? (
                     <img
                       src={currentProject.image}
                       alt={currentProject.title}
@@ -285,17 +228,23 @@ export default function ProjectShowcase() {
 
             {/* RIGHT / BOTTOM: Project Details & Meta (5 Cols) */}
             <div className="lg:col-span-5 flex flex-col items-start text-left">
-              
-              {/* Badge */}
-              <div className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-medium mb-3 backdrop-blur-md ${theme.badgeBg}`}>
-                <Sparkles size={12} />
-                <span>{currentProject.badge || 'Featured Showcase'}</span>
-              </div>
-
               {/* Title */}
               <h3 className="font-heading font-semibold text-3xl sm:text-4xl text-white tracking-tight leading-tight mb-1.5">
                 {currentProject.title}
               </h3>
+
+              {/* Category Badge & Status */}
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium border ${theme.badgeBg}`}>
+                  <Sparkles size={11} />
+                  <span>{currentProject.badge || 'Featured Showcase'}</span>
+                </span>
+                {currentProject.status && (
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] border border-white/[0.1] text-slate-300">
+                    {currentProject.status}
+                  </span>
+                )}
+              </div>
 
               {/* Tagline */}
               <div className={`text-xs sm:text-sm font-medium mb-3 ${theme.accentText}`}>
@@ -330,7 +279,7 @@ export default function ProjectShowcase() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={currentProject.githubUrl || '#'}
                   target="_blank"
@@ -340,15 +289,31 @@ export default function ProjectShowcase() {
                   <GithubIcon size={14} />
                   <span>View Repository</span>
                 </a>
-                <a
-                  href={currentProject.liveDemoUrl || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary text-xs py-2.5 px-5"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight size={14} />
-                </a>
+                {(() => {
+                  const raw = typeof currentProject.liveDemoUrl === 'string' ? currentProject.liveDemoUrl.trim() : '';
+                  let validDemoUrl = '';
+                  if (raw && raw !== '#') {
+                    try {
+                      const parsed = new URL(raw);
+                      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                        validDemoUrl = parsed.href;
+                      }
+                    } catch {
+                      validDemoUrl = '';
+                    }
+                  }
+                  return validDemoUrl ? (
+                    <a
+                      href={validDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary text-xs py-2.5 px-5"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ) : null;
+                })()}
               </div>
 
             </div>

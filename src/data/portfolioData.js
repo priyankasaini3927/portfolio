@@ -161,80 +161,127 @@ export const TECH_STACK = [
 
 export const PROJECTS = [
   {
-    id: "smart-complaint-analyzer",
+    id: "codevanta",
     number: "01",
     featured: true,
-    title: "Smart Complaint Analyzer",
-    badge: "Primary Featured Project",
-    tagline: "AI-powered complaint classification and management system.",
-    description: "An AI-assisted complaint classification and triage system built to parse incoming issue text, predict appropriate categories, and route tickets systematically to streamline issue tracking and operational triage.",
-    technologies: ["Python", "Scikit-learn", "FastAPI", "MongoDB", "Streamlit"],
+    status: "In Development",
+    title: "Codevanta",
+    badge: "AI Engineering & Developer Tools",
+    tagline: "AI-powered GitHub code analysis and review platform.",
+    description: "AI-powered GitHub code analysis and review platform designed to help developers understand, review and improve Python codebases. Backend development is my primary contribution.",
+    technologies: ["Python", "FastAPI", "SQLAlchemy", "MySQL", "GitHub API", "Docker"],
     highlights: [
-      "Natural language preprocessing and feature extraction pipeline",
-      "Multi-category issue classification using Scikit-learn models",
-      "FastAPI backend microservice integrated with MongoDB persistence",
-      "Interactive Streamlit dashboard interface for real-time ticket triage"
+      "FastAPI backend services with SQLAlchemy and MySQL persistence",
+      "GitHub API integration for repository analysis and review workflows",
+      "Containerized backend setup using Docker"
     ],
     previewArchitecture: [
-      { label: "Input Text", detail: "Customer issue / complaint string" },
-      { label: "Classifier", detail: "Scikit-learn ML Text Model" },
-      { label: "API Gateway", detail: "FastAPI Async Endpoints" },
-      { label: "Database", detail: "MongoDB Issue Collections" },
-      { label: "Dashboard", detail: "Streamlit Operations UI" },
+      { label: "Repository", detail: "GitHub API Integration" },
+      { label: "Backend", detail: "Python & FastAPI" },
+      { label: "ORM & DB", detail: "SQLAlchemy + MySQL" },
+      { label: "Environment", detail: "Docker Container" }
     ],
-    githubUrl: "https://github.com/priyankasaini3927/Smart-Compliant-Analyzer", // GITHUB_URL_PLACEHOLDER
-    liveDemoUrl: "", // LIVE_DEMO_URL_PLACEHOLDER
-    image: "/projects/complaint-analyzer.png",
+    githubUrl: "https://github.com/priyankasaini3927/Codevanta",
+    liveDemoUrl: "",
+    image: "/projects/codevanta-preview.jpg",
   },
   {
-    id: "deployhub",
+    id: "ai-email-classification",
     number: "02",
     featured: false,
-    title: "DeployHub",
-    badge: "Cloud & DevOps",
-    tagline: "A platform for streamlined application deployment and management.",
-    description: "A centralized platform concept designed for managing deployment lifecycles, integrating application source code with containerized environments, CI/CD pipelines, and cloud hosting.",
-    technologies: ["React", "Flask", "Docker", "Jenkins", "AWS"],
+    status: "Prototype",
+    title: "AI Email Classification & Auto-Reply System",
+    badge: "AI Automation",
+    tagline: "AI-powered HR email classification and routing prototype.",
+    description: "An AI-powered HR email processing system that classifies recruitment emails, evaluates routing conditions and supports automated responses with human-review escalation.",
+    technologies: ["Python", "FastAPI", "Gemini API", "React", "IMAP", "SMTP"],
     highlights: [
-      "React dashboard interface for deployment triggers and status logs",
-      "Flask backend service coordinating build and deployment steps",
-      "Containerized deployment configuration using Docker",
-      "Automated build workflow setup with Jenkins on AWS"
+      "Recruitment email classification and routing condition evaluation",
+      "Automated response drafting with human-review escalation",
+      "IMAP/SMTP mail handling integrated with FastAPI and React"
     ],
     previewArchitecture: [
-      { label: "Frontend", detail: "React Control Panel" },
-      { label: "Server", detail: "Flask Dispatcher" },
-      { label: "Containers", detail: "Dockerized Images" },
-      { label: "Pipeline", detail: "Jenkins on AWS" }
+      { label: "Ingestion", detail: "IMAP Email Listener" },
+      { label: "Classifier", detail: "Gemini API + Routing" },
+      { label: "Backend", detail: "FastAPI Service" },
+      { label: "Dispatch", detail: "SMTP / Human Review" }
     ],
-    githubUrl: "https://github.com/priyankasaini3927/DeployHub", // GITHUB_URL_PLACEHOLDER
-    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
-    image: "/projects/deployhub.png",
+    githubUrl: "https://github.com/priyankasaini3927/-AI-Email-Classification-and-Auto-Reply-System",
+    liveDemoUrl: "",
+    image: "/projects/ai-email-preview.jpg",
+  },
+  {
+    id: "smart-complaint-analyzer",
+    number: "03",
+    featured: false,
+    status: "Working",
+    title: "Smart Complaint Analyzer",
+    badge: "Machine Learning",
+    tagline: "ML-based complaint classification and triage application.",
+    description: "A complaint classification and management application using machine learning to categorize incoming complaints and support their processing.",
+    technologies: ["Python", "Scikit-learn", "TF-IDF", "Logistic Regression", "FastAPI", "MongoDB", "Streamlit"],
+    highlights: [
+      "Text feature extraction with TF-IDF and Logistic Regression classification",
+      "FastAPI backend service integrated with MongoDB persistence",
+      "Interactive Streamlit interface for complaint categorization"
+    ],
+    previewArchitecture: [
+      { label: "Features", detail: "TF-IDF Vectorization" },
+      { label: "Model", detail: "Logistic Regression" },
+      { label: "API", detail: "FastAPI + MongoDB" },
+      { label: "UI", detail: "Streamlit Dashboard" }
+    ],
+    githubUrl: "https://github.com/priyankasaini3927/Smart-Compliant-Analyzer",
+    liveDemoUrl: "",
+    image: "/projects/complaint-analyzer-preview.jpg",
   },
   {
     id: "qr-code-generator",
-    number: "03",
+    number: "04",
     featured: false,
+    status: "Working",
     title: "QR Code Generator",
-    badge: "Web & Database Integration",
-    tagline: "QR code generation and management application with database integration.",
-    description: "A web utility application for generating customized QR codes with flexible payload configurations, coupled with relational database logging to track generation history.",
-    technologies: ["Python", "MySQL", "Flask", "AWS"],
+    badge: "Backend & Web Development",
+    tagline: "QR code generation and management with database integration.",
+    description: "A web application for generating and managing QR codes with database integration.",
+    technologies: ["Python", "Flask", "MySQL"],
     highlights: [
-      "Dynamic QR code synthesis engine with custom payload parameters",
-      "Relational record logging and metadata tracking with MySQL",
-      "Flask application server providing RESTful endpoints",
-      "Hosted and served using AWS cloud infrastructure"
+      "Dynamic QR code generation with configurable payloads",
+      "Relational record logging and management with MySQL",
+      "Flask web server providing backend routes and views"
     ],
     previewArchitecture: [
-      { label: "Synthesis", detail: "Python QR Engine" },
-      { label: "Web Server", detail: "Flask REST API" },
-      { label: "Storage", detail: "MySQL Relational DB" },
-      { label: "Hosting", detail: "AWS Cloud" }
+      { label: "Generator", detail: "Python QR Engine" },
+      { label: "Backend", detail: "Flask Web Server" },
+      { label: "Database", detail: "MySQL Storage" }
     ],
-    githubUrl: "https://github.com/priyankasaini3927/QR-Code-Generator-Management-System", // GITHUB_URL_PLACEHOLDER
-    liveDemoUrl: "#", // LIVE_DEMO_URL_PLACEHOLDER
-    image: "/projects/qr-generator.png",
+    githubUrl: "https://github.com/priyankasaini3927/QR-Code-Generator-Management-System",
+    liveDemoUrl: "",
+    image: "/projects/qr-generator-preview.jpg",
+  },
+  {
+    id: "privora",
+    number: "05",
+    featured: false,
+    status: "Prototype",
+    title: "Privora",
+    badge: "Privacy Engineering",
+    tagline: "Document privacy and selective redaction prototype.",
+    description: "A document privacy application that detects sensitive information and supports selective redaction across PDF, DOCX, TXT and CSV documents.",
+    technologies: ["Python", "FastAPI", "React", "Document Processing", "JavaScript"],
+    highlights: [
+      "Sensitive information detection across PDF, DOCX, TXT, and CSV files",
+      "Selective redaction workflow with FastAPI backend and React UI",
+    ],
+    previewArchitecture: [
+      { label: "Input", detail: "PDF / DOCX / TXT / CSV" },
+      { label: "Backend", detail: "Python & FastAPI" },
+      { label: "Redaction", detail: "Selective Masking" },
+      { label: "Frontend", detail: "React Interface" }
+    ],
+    githubUrl: "https://github.com/priyankasaini3927/Privora",
+    liveDemoUrl: "",
+    image: "/projects/privora-preview.jpg",
   }
 ];
 
@@ -313,9 +360,11 @@ export const TERMINAL_COMMANDS = {
   projects: {
     command: "projects",
     output: [
-      "1. [Featured] Smart Complaint Analyzer (Python, Scikit-learn, FastAPI, MongoDB, Streamlit)",
-      "2. DeployHub (React, Flask, Docker, Jenkins, AWS)",
-      "3. QR Code Generator (Python, MySQL, Flask, AWS)"
+      "1. Codevanta [In Development] - AI-powered GitHub code analysis & review platform (Python, FastAPI, SQLAlchemy, MySQL, GitHub API, Docker)",
+      "2. AI Email Classification & Auto-Reply System [Prototype] - HR email classification & routing system (Python, FastAPI, Gemini API, React, IMAP, SMTP)",
+      "3. Smart Complaint Analyzer [Working] - ML complaint classification & management app (Python, Scikit-learn, TF-IDF, Logistic Regression, FastAPI, MongoDB, Streamlit)",
+      "4. QR Code Generator [Working] - QR code generation & management with database integration (Python, Flask, MySQL)",
+      "5. Privora [Prototype] - Document privacy & selective redaction app for PDF, DOCX, TXT, CSV (Python, FastAPI, React)"
     ],
     actionTarget: "projects"
   },

@@ -18,10 +18,10 @@ export const PERSONAL_INFO = {
     "I'm a B.Tech student in AI & Data Science who enjoys turning ideas into practical software. I explore machine learning through hands-on projects and combine Python, backend development, and automation to build applications that are useful, understandable, and continuously improving.",
 
   // Placeholders that can easily be updated in one place:
-  email: "rajendrasaini77987@gmail.com", // EMAIL_PLACEHOLDER
+  email: "priyankasaini.dev@gmail.com", // EMAIL_PLACEHOLDER
   githubUrl: "https://github.com/priyankasaini3927", // GITHUB_URL_PLACEHOLDER
   linkedinUrl: "https://www.linkedin.com/in/priyanka-saini-460511261", // LINKEDIN_URL_PLACEHOLDER
-  resumeUrl: "#", // RESUME_URL_PLACEHOLDER
+  resumeUrl: "https://drive.google.com/file/d/1aCkflrkzGG7yB3Sy-NtUl9e0VBfJvXOJ/view?usp=sharing", // RESUME_URL_PLACEHOLDER
 };
 
 export const NAV_LINKS = [
@@ -437,7 +437,7 @@ export const TERMINAL_COMMANDS = {
   contact: {
     command: "contact",
     output: [
-      "Email: rajendrasaini77987@gmail.com",
+      `Email: ${PERSONAL_INFO.email}`,
       "GitHub: github.com/priyankasaini3927",
       "LinkedIn: linkedin.com/in/priyanka-saini-460511261",
       "Let's build something intelligent."

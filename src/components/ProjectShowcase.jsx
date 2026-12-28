@@ -118,30 +118,12 @@ export default function ProjectShowcase() {
 
   return (
     <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-8 py-4 flex flex-col justify-between select-none">
-      
-      {/* 1. Header Bar: Counter & Eyebrow */}
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.08]">
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono tracking-widest text-purple-300 uppercase">
-            04 / PROJECTS
-          </span>
-          <span className="w-1 h-1 rounded-full bg-slate-500" />
-          <span className="text-xs text-slate-400 font-normal">
-            Cinematic Product Showcase
-          </span>
-        </div>
-        
-        {/* Project Counter */}
-        <div className="flex items-center gap-2 text-sm font-mono font-medium">
-          <span className="text-white text-base font-bold">0{safeIndex + 1}</span>
-          <span className="text-slate-500">/</span>
-          <span className="text-slate-400">0{activeProjects.length}</span>
-        </div>
-      </div>
+
+
 
       {/* 2. Main Showcase Stage */}
       <div className="relative min-h-[480px] lg:min-h-[500px] flex items-center justify-center">
-        
+
         {/* Background Atmosphere Glow */}
         <div className="absolute inset-0 -z-10 pointer-events-none flex items-center justify-center">
           <div
@@ -162,7 +144,7 @@ export default function ProjectShowcase() {
             exit="exit"
             className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pointer-events-auto"
           >
-            
+
             {/* LEFT / TOP: 3D Screenshot Glass Frame (7 Cols) */}
             <div
               ref={cardRef}
@@ -179,19 +161,6 @@ export default function ProjectShowcase() {
                 }}
                 className="relative w-full max-w-[620px] aspect-[16/10] rounded-[24px] p-2 bg-[#090b14]/90 border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,0.85)] backdrop-blur-2xl group transition-all duration-300"
               >
-                {/* Browser Chrome Header */}
-                <div className="w-full px-4 py-2 rounded-t-[18px] bg-[#0f121d] border-b border-white/[0.06] flex items-center justify-between mb-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                  </div>
-                  <div className="text-[11px] font-mono text-slate-400 bg-white/[0.03] px-3 py-0.5 rounded-full border border-white/[0.05]">
-                    priyanka.ai/{currentProject.id || 'project'}
-                  </div>
-                  <div className="w-10" />
-                </div>
-
                 {/* Screenshot Display */}
                 <div className="relative w-full h-[calc(100%-32px)] rounded-[16px] overflow-hidden bg-[#070912] flex items-center justify-center">
                   {typeof currentProject.image === 'string' && currentProject.image.trim().length > 0 && !imageErrors[currentProject.id] ? (
@@ -324,7 +293,7 @@ export default function ProjectShowcase() {
 
       {/* 3. Bottom Controls Bar: Arrows + Progress Dots + Thumbnail Strip */}
       <div className="mt-6 pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-        
+
         {/* Previous / Next Controls */}
         <div className="flex items-center gap-4">
           <button
@@ -342,11 +311,10 @@ export default function ProjectShowcase() {
                 key={p.id || idx}
                 onClick={() => goToProject(idx)}
                 aria-label={`Go to project ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === safeIndex
-                    ? 'w-8 bg-purple-400 shadow-[0_0_12px_rgba(167,139,250,0.6)]'
-                    : 'w-2 bg-white/20 hover:bg-white/40'
-                }`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === safeIndex
+                  ? 'w-8 bg-purple-400 shadow-[0_0_12px_rgba(167,139,250,0.6)]'
+                  : 'w-2 bg-white/20 hover:bg-white/40'
+                  }`}
               />
             ))}
           </div>
@@ -366,11 +334,10 @@ export default function ProjectShowcase() {
             <button
               key={proj.id || idx}
               onClick={() => goToProject(idx)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs text-left transition-all duration-300 cursor-pointer ${
-                idx === safeIndex
-                  ? 'bg-purple-500/15 border-purple-400/40 text-white shadow-[0_4px_20px_rgba(167,139,250,0.2)]'
-                  : 'bg-white/[0.02] border-white/[0.06] text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
-              }`}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs text-left transition-all duration-300 cursor-pointer ${idx === safeIndex
+                ? 'bg-purple-500/15 border-purple-400/40 text-white shadow-[0_4px_20px_rgba(167,139,250,0.2)]'
+                : 'bg-white/[0.02] border-white/[0.06] text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
+                }`}
             >
               <span className="font-mono text-[11px] opacity-70">0{idx + 1}</span>
               <span className="font-medium text-xs truncate max-w-[110px]">

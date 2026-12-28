@@ -183,7 +183,7 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/priyankasaini3927/Codevanta",
     liveDemoUrl: "",
-    image: "/projects/codevanta-preview.jpg",
+    image: "/projects/codevanta.png",
   },
   {
     id: "ai-email-classification",
@@ -208,7 +208,7 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/priyankasaini3927/-AI-Email-Classification-and-Auto-Reply-System",
     liveDemoUrl: "",
-    image: "/projects/ai-email-preview.jpg",
+    image: "/projects/email.png",
   },
   {
     id: "smart-complaint-analyzer",
@@ -233,7 +233,7 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/priyankasaini3927/Smart-Compliant-Analyzer",
     liveDemoUrl: "",
-    image: "/projects/complaint-analyzer-preview.jpg",
+    image: "/projects/complaint.png",
   },
   {
     id: "qr-code-generator",
@@ -257,7 +257,7 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/priyankasaini3927/QR-Code-Generator-Management-System",
     liveDemoUrl: "",
-    image: "/projects/qr-generator-preview.jpg",
+    image: "/projects/qrcode.png",
   },
   {
     id: "privora",
@@ -281,7 +281,7 @@ export const PROJECTS = [
     ],
     githubUrl: "https://github.com/priyankasaini3927/Privora",
     liveDemoUrl: "",
-    image: "/projects/privora-preview.jpg",
+    image: "/projects/privora.png",
   }
 ];
 

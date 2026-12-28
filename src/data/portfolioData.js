@@ -287,28 +287,55 @@ export const PROJECTS = [
 
 export const JOURNEY_TIMELINE = [
   {
+    id: "01",
+    number: "01",
+    stage: "2025",
     year: "2025",
-    title: "Started Building & AI/ML Exploration",
-    subtitle: "Foundations & Core Engineering",
-    description: "Started building programming projects and exploring the fundamentals of Artificial Intelligence and Machine Learning through hands-on practice."
+    tag: "2025 · FOUNDATIONS",
+    title: "Programming Foundations",
+    subtitle: "Beginning Software Development",
+    description: "Started learning programming and developing a foundation in software development, logical thinking and problem-solving."
   },
   {
+    id: "02",
+    number: "02",
+    stage: "2026",
     year: "2026",
-    title: "AI & Data Science | E-Cell Technical Coordinator",
-    subtitle: "Leadership, Web Development & AI Projects",
-    description: "Serving as Technical Coordinator at E-Cell while building full-stack web applications, integrating machine learning models, and exploring cloud and DevOps."
+    tag: "2026 · AI & DATA SCIENCE",
+    title: "AI & Data Science",
+    subtitle: "B.Tech AI & Data Science",
+    description: "Began exploring Artificial Intelligence and Machine Learning through academic learning, experimentation and practical implementation."
   },
   {
+    id: "03",
+    number: "03",
+    stage: "2026",
     year: "2026",
-    title: "AWS, DevOps & Automation",
-    subtitle: "Docker, Jenkins & Workflow Automation",
-    description: "Expanding technical breadth with containerization (Docker), continuous integration (Jenkins), cloud hosting (AWS), and workflow automation (n8n)."
+    tag: "2026 · PROJECT BUILDING",
+    title: "Building Practical Projects",
+    subtitle: "Applied Software & Machine Learning",
+    description: "Applied programming and machine learning concepts through practical projects involving Python, backend development, web applications and intelligent systems."
   },
   {
-    year: "NOW / FUTURE",
-    title: "AI/ML + Automation Engineering",
-    subtitle: "Connecting Intelligence with Software",
-    description: "Dedicated to growing as an AI/ML and Automation Engineer who connects AI models with reliable software and automation to build useful products."
+    id: "04",
+    number: "04",
+    stage: "2026",
+    year: "2026",
+    tag: "2026 · TECHNICAL LEADERSHIP",
+    title: "E-Cell",
+    subtitle: "Technical Coordinator",
+    description: "Contributing to technical initiatives, event coordination and technical execution as an E-Cell Technical Coordinator."
+  },
+  {
+    id: "05",
+    number: "05",
+    stage: "NOW",
+    year: "NOW",
+    tag: "NOW · AI/ML + AUTOMATION",
+    title: "Engineering Focus",
+    subtitle: "AI/ML Engineering & Automation",
+    description: "Developing intelligent applications, working on Codevanta and strengthening backend engineering, applied machine learning and AI-powered automation skills.",
+    isDestination: true
   }
 ];
 
@@ -371,9 +398,11 @@ export const TERMINAL_COMMANDS = {
   journey: {
     command: "journey",
     output: [
-      "2025: Started exploring programming and AI/ML fundamentals.",
-      "2026: Built web and machine learning projects; contributed to E-Cell activities.",
-      "NOW: Focused on AI/ML engineering, backend development, and automation."
+      "01 [2025] Programming Foundations — Beginning Software Development",
+      "02 [2026] AI & Data Science — B.Tech AI & Data Science",
+      "03 [2026] Building Practical Projects — Applied Software & Machine Learning",
+      "04 [2026] E-Cell — Technical Coordinator",
+      "05 [NOW]  Engineering Focus — AI/ML Engineering & Automation (Codevanta)"
     ],
     actionTarget: "journey"
   },

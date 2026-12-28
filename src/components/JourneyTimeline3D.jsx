@@ -3,17 +3,11 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, BrainCircuit, Code2, Workflow, Award, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { Sparkles, BrainCircuit, Code2, Workflow, Award, ChevronLeft, ChevronRight } from 'lucide-react';
+import { JOURNEY_TIMELINE } from '../data/portfolioData';
 
-const MILESTONES = [
-  {
-    id: '01',
-    number: '01',
-    stage: '01',
-    tag: 'AI & DATA SCIENCE',
-    title: 'AI & Data Science',
-    subtitle: 'B.Tech AI & Data Science',
-    description: 'Building my foundation in AI, data structures and computer science.',
+const MILESTONE_3D_CONFIG = {
+  '01': {
     icon: Code2,
     pos: [-5.6, 2.2, -12.0],
     cameraPos: [-4.2, 2.6, -7.0],
@@ -21,14 +15,7 @@ const MILESTONES = [
     color: '#a78bfa',
     emissive: '#8b5cf6',
   },
-  {
-    id: '02',
-    number: '02',
-    stage: '02',
-    tag: 'PROJECT BUILDING',
-    title: 'Project Building',
-    subtitle: 'Applied Software & ML',
-    description: 'Building practical projects across AI/ML, software and web development.',
+  '02': {
     icon: BrainCircuit,
     pos: [-2.6, 0.6, -6.5],
     cameraPos: [-1.2, 1.2, -1.8],
@@ -36,53 +23,36 @@ const MILESTONES = [
     color: '#8b9cff',
     emissive: '#6366f1',
   },
-  {
-    id: '03',
-    number: '03',
-    stage: '03',
-    tag: 'E-CELL',
-    title: 'E-Cell',
-    subtitle: 'Technical Coordinator',
-    description: 'Technical Coordinator contributing to technical initiatives, web development and event activities.',
-    icon: Award,
+  '03': {
+    icon: Workflow,
     pos: [0.4, -0.8, -1.8],
     cameraPos: [1.8, -0.2, 3.0],
     cameraLook: [0.4, -0.9, -1.8],
     color: '#7dd3fc',
     emissive: '#38bdf8',
   },
-  {
-    id: '04',
-    number: '04',
-    stage: '04',
-    tag: 'AI / ML',
-    title: 'AI / ML',
-    subtitle: 'Exploration & Experimentation',
-    description: 'Exploring machine learning through projects and experimentation.',
-    icon: Workflow,
+  '04': {
+    icon: Award,
     pos: [3.4, -1.4, 3.2],
     cameraPos: [4.8, -0.8, 8.0],
     cameraLook: [3.4, -1.5, 3.2],
     color: '#c4b5fd',
     emissive: '#a78bfa',
   },
-  {
-    id: '05',
-    number: '05',
-    stage: 'NOW',
-    tag: 'NOW — AI + AUTOMATION',
-    title: 'NOW',
-    subtitle: 'AI/ML + Automation',
-    description: 'Building intelligent applications and exploring AI-powered automation.',
+  '05': {
     icon: Sparkles,
     pos: [6.4, 0.8, 8.5],
     cameraPos: [7.8, 1.4, 13.5],
     cameraLook: [6.4, 0.8, 8.5],
     color: '#38bdf8',
     emissive: '#00f0ff',
-    isDestination: true,
   },
-];
+};
+
+const MILESTONES = JOURNEY_TIMELINE.map((item) => ({
+  ...item,
+  ...(MILESTONE_3D_CONFIG[item.id] || MILESTONE_3D_CONFIG['01']),
+}));
 
 // 1. Organic Glowing 3D Trajectory Path Spline
 function JourneyPath3D() {
@@ -381,7 +351,7 @@ export default function JourneyTimeline3D() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -25, scale: 0.96 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-6 right-6 sm:right-10 z-30 w-full max-w-[340px] p-6 rounded-[28px] bg-[#090c18]/90 border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(167,139,250,0.2)] backdrop-blur-2xl pointer-events-auto"
+            className="absolute top-3 right-3 left-3 sm:left-auto sm:top-6 sm:right-10 z-30 sm:w-full sm:max-w-[340px] p-4 sm:p-6 rounded-[24px] sm:rounded-[28px] bg-[#090c18]/90 border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(167,139,250,0.2)] backdrop-blur-2xl pointer-events-auto"
           >
             <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-white/[0.08]">
               <div className="flex items-center gap-2">
@@ -409,10 +379,10 @@ export default function JourneyTimeline3D() {
             </p>
 
             <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span className="flex items-center gap-1.5 text-cyan-300">
-                <CheckCircle2 size={12} /> Verified Milestone
+              <span className="text-cyan-300">
+                {activeMilestone.year}
               </span>
-              <span>{activeMilestone.isDestination ? 'DESTINATION' : `STEP_0${activeNode + 1}`}</span>
+              <span>{activeMilestone.isDestination ? 'CURRENT FOCUS' : `STEP_0${activeNode + 1}`}</span>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -425,7 +395,7 @@ export default function JourneyTimeline3D() {
       </div>
 
       {/* 3. Bottom Stepper Navigation & Milestone Pills */}
-      <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-4 relative z-30 pointer-events-auto">
+      <div className="pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 relative z-30 pointer-events-auto">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -455,7 +425,7 @@ export default function JourneyTimeline3D() {
         </div>
 
         {/* Milestone Node Selector Pills */}
-        <div className="hidden sm:flex items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-w-full py-1.5">
           {MILESTONES.map((n, idx) => (
             <button
               key={n.id}
@@ -464,7 +434,7 @@ export default function JourneyTimeline3D() {
                 e.stopPropagation();
                 setActiveNode(idx);
               }}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all duration-300 cursor-pointer pointer-events-auto ${idx === activeNode
+              className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all duration-300 cursor-pointer pointer-events-auto ${idx === activeNode
                   ? 'bg-purple-500/30 border border-purple-400/70 text-white font-semibold shadow-[0_0_15px_rgba(167,139,250,0.4)] scale-105'
                   : 'bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.1] hover:border-purple-400/40'
                 }`}

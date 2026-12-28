@@ -357,6 +357,17 @@ export const ACHIEVEMENTS = [
     description: "Completed the SQL Basic certification on HackerRank, validating proficiency in relational queries, joins, aggregations, and data retrieval.",
     badge: "Verified Certificate",
     iconName: "Award"
+  },
+  {
+    id: "rkdemy-c-programming-carnival",
+    title: "Smart Attendance & Performance Insight System",
+    organization: "RKDEMY",
+    category: "C Programming Carnival 2026",
+    description: "Secured Second Runner-Up at RKDEMY's C Programming Carnival 2026 for developing a C-based student management and academic performance monitoring system featuring attendance tracking, internal assessment evaluation, performance classification and binary file handling.",
+    badge: "2nd Runner-Up",
+    technology: "C Programming",
+    projectUrl: "https://github.com/priyankasaini3927/Smart-Attendance-Performance-Insight-System-C-",
+    iconName: "Trophy"
   }
 ];
 

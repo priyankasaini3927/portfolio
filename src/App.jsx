@@ -104,7 +104,7 @@ export default function App() {
         top: targetTop,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
-    }, 180);
+    }, 320);
   }, []);
 
   const handleScroll = (e) => {

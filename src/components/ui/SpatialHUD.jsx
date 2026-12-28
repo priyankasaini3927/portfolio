@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, Layers3, Database, Cloud, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check } from 'lucide-react';
+import { ArrowUpRight, Send, FileText, Sparkles, BrainCircuit, Code2, Workflow, Layers3, Database, Cloud, CheckCircle2, Play, CornerDownLeft, ChevronRight, Mail, Copy, Check, Award, Trophy } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../Icons';
 import Hero from '../hero/Hero';
 const ProjectShowcase = lazy(() => import('../ProjectShowcase'));
@@ -182,7 +182,7 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1300px] pointer-events-auto"
           >
-            <div className="glass-card p-6 sm:p-10 lg:p-14 rounded-[36px] max-h-[calc(100dvh-9rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:max-h-none md:overflow-visible">
+            <div className="glass-card p-6 sm:p-10 lg:p-12 rounded-[36px] max-h-[calc(100dvh-8.5rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <div className="max-w-3xl mb-10">
                 <span className="text-xs font-medium uppercase tracking-widest text-purple-300 block mb-2">
                   About
@@ -237,7 +237,7 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1300px] pointer-events-auto"
           >
-            <div className="glass-card p-6 sm:p-10 lg:p-14 rounded-[36px] max-h-[calc(100dvh-9rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:max-h-none md:overflow-visible">
+            <div className="glass-card p-6 sm:p-10 lg:p-12 rounded-[36px] max-h-[calc(100dvh-8.5rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
                   <span className="text-xs font-medium uppercase tracking-widest text-purple-300 block mb-2">
@@ -369,7 +369,7 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
             transition={{ duration: 0.6 }}
             className="w-full max-w-[1100px] pointer-events-auto"
           >
-            <div className="glass-card p-10 sm:p-14 rounded-[36px]">
+            <div className="glass-card p-6 sm:p-10 lg:p-12 rounded-[36px] max-h-[calc(100dvh-8.5rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <span className="text-xs font-medium uppercase tracking-widest text-purple-300 block mb-2">
                 Recognition
               </span>
@@ -379,18 +379,41 @@ export default function SpatialHUD({ activeZone, onNavigate }) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {ACHIEVEMENTS.map((item, idx) => (
-                  <div key={item.id} className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-purple-400/30 transition-all">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-medium text-purple-300">{item.organization}</span>
-                      <span className="text-xs text-slate-300 bg-white/[0.04] px-3 py-0.5 rounded-full border border-white/[0.06]">
-                        {item.badge}
-                      </span>
+                  <div key={item.id} className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06] hover:border-purple-400/30 transition-all flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center text-purple-300">
+                            {item.iconName === 'Trophy' ? <Trophy size={16} /> : <Award size={16} />}
+                          </span>
+                          <span className="text-xs font-medium text-purple-300">{item.organization}</span>
+                        </div>
+                        <span className="text-xs text-slate-200 bg-purple-500/10 px-3 py-0.5 rounded-full border border-purple-400/25">
+                          {item.badge}
+                        </span>
+                      </div>
+                      <h4 className="text-xl sm:text-2xl font-heading font-medium text-white mb-1.5">{item.title}</h4>
+                      <div className="text-slate-400 text-xs mb-4">
+                        {item.category}
+                        {item.technology ? ` • ${item.technology}` : ''}
+                      </div>
+                      <p className="text-slate-300 text-sm leading-relaxed mb-6 font-normal">{item.description}</p>
                     </div>
-                    <h4 className="text-2xl font-heading font-medium text-white mb-1.5">{item.title}</h4>
-                    <div className="text-slate-400 text-xs mb-4">{item.category}</div>
-                    <p className="text-slate-300 text-sm leading-relaxed mb-6 font-normal">{item.description}</p>
                     <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
-                      <span className="text-emerald-400 flex items-center gap-1.5"><CheckCircle2 size={14} /> Verified</span>
+                      {item.projectUrl ? (
+                        <a
+                          href={item.projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-purple-300 hover:text-white transition-colors"
+                        >
+                          <GithubIcon size={14} />
+                          <span>View Project</span>
+                          <ArrowUpRight size={13} />
+                        </a>
+                      ) : (
+                        <span className="text-emerald-400 flex items-center gap-1.5"><CheckCircle2 size={14} /> Verified</span>
+                      )}
                       <span>0{idx + 1}</span>
                     </div>
                   </div>

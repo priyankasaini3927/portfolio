@@ -18,10 +18,10 @@ export const PERSONAL_INFO = {
     "I'm a B.Tech student in AI & Data Science who enjoys turning ideas into practical software. I explore machine learning through hands-on projects and combine Python, backend development, and automation to build applications that are useful, understandable, and continuously improving.",
 
   // Placeholders that can easily be updated in one place:
-  email: "priyankasaini.dev@gmail.com", // EMAIL_PLACEHOLDER
+  email: "priyankasaini.dev007@gmail.com", // EMAIL_PLACEHOLDER
   githubUrl: "https://github.com/priyankasaini3927", // GITHUB_URL_PLACEHOLDER
   linkedinUrl: "https://www.linkedin.com/in/priyanka-saini-460511261", // LINKEDIN_URL_PLACEHOLDER
-  resumeUrl: "https://drive.google.com/file/d/1jI5Btqns-xOqY63wXcGHZjEamOKYtvFF/view?usp=sharing", // RESUME_URL_PLACEHOLDER
+  resumeUrl: "https://drive.google.com/file/d/1aaLu4kziPKUYyU9_NiwEFvqDIz00Qgix/view?usp=sharing", // RESUME_URL_PLACEHOLDER
 };
 
 export const NAV_LINKS = [

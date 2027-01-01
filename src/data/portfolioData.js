@@ -21,7 +21,7 @@ export const PERSONAL_INFO = {
   email: "priyankasaini.dev@gmail.com", // EMAIL_PLACEHOLDER
   githubUrl: "https://github.com/priyankasaini3927", // GITHUB_URL_PLACEHOLDER
   linkedinUrl: "https://www.linkedin.com/in/priyanka-saini-460511261", // LINKEDIN_URL_PLACEHOLDER
-  resumeUrl: "https://drive.google.com/file/d/1aCkflrkzGG7yB3Sy-NtUl9e0VBfJvXOJ/view?usp=sharing", // RESUME_URL_PLACEHOLDER
+  resumeUrl: "https://drive.google.com/file/d/1jI5Btqns-xOqY63wXcGHZjEamOKYtvFF/view?usp=sharing", // RESUME_URL_PLACEHOLDER
 };
 
 export const NAV_LINKS = [

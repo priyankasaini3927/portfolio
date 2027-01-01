@@ -116,7 +116,7 @@ export default function HeroPhotoCard() {
               {/* Photo Image */}
               {!imageError ? (
                 <img
-                  src="/profile.jpg"
+                  src="/profile.png"
                   alt="Priyanka, AI/ML Engineer"
                   fetchPriority="high"
                   loading="eager"
